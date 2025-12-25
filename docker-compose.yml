@@ -1,0 +1,25 @@
+services:
+  spark:
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
+    container_name: nyc-taxi-spark
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: sleep infinity
+    environment:
+      - PYSPARK_PYTHON=python
+      - PYSPARK_DRIVER_PYTHON=python
+
+  postgres:
+    image: postgres:16
+    container_name: nyc-taxi-postgres
+    environment:
+      POSTGRES_USER: nyc_taxi
+      POSTGRES_PASSWORD: nyc_taxi
+      POSTGRES_DB: nyc_taxi_dw
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./src/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
